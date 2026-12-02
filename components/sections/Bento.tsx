@@ -27,7 +27,7 @@ export default function Bento({ sectionNumber }: { sectionNumber: '03' | '04' })
           <div className="p-7">
             <div className="rounded-lg border border-signal/30 bg-signal/5 px-4 py-3">
               <p className="font-mono text-xs uppercase tracking-wider text-trace">In progress</p>
-              <p className="mt-1 text-sm">ISACA CISM - In Progress</p>
+              <p className="mt-1 text-sm">ISACA CISM · Target Q1 2027</p>
             </div>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {earnedCertifications.map((cert) => {
