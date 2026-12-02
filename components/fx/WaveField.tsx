@@ -10,6 +10,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useMotion } from '@/lib/motion';
+import { useFrameCap } from '@/components/fx/useFrameCap';
 
 const VERT = /* glsl */ `
 uniform float uTime;
@@ -52,6 +53,7 @@ void main() {
 }`;
 
 function Field({ animate }: { animate: boolean }) {
+  useFrameCap(animate);
   const material = useRef<THREE.ShaderMaterial>(null);
   const group = useRef<THREE.Group>(null);
   const { invalidate } = useThree();
@@ -105,8 +107,8 @@ export default function WaveField({ active, onFailure }: { active: boolean; onFa
     <div className="absolute inset-0">
       <Canvas
         camera={{ position: [0, 2.2, 10], fov: 55 }}
-        dpr={[1, 2]}
-        frameloop={animate ? 'always' : 'demand'}
+        dpr={[1, 1.5]}
+        frameloop="demand"
         gl={{ antialias: false, powerPreference: 'low-power' }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener('webglcontextlost', onFailure, { once: true });

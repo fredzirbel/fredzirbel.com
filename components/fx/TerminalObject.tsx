@@ -12,6 +12,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useMotion } from '@/lib/motion';
+import { useFrameCap } from '@/components/fx/useFrameCap';
 
 const SIGNAL = 0x415a77;
 const TRACE = 0x778da9;
@@ -30,6 +31,7 @@ function edges(geo: THREE.BufferGeometry): THREE.EdgesGeometry {
 }
 
 function Terminal({ animate, started }: { animate: boolean; started: boolean }) {
+  useFrameCap(animate);
   const group = useRef<THREE.Group>(null);
   const cursor = useRef<THREE.Mesh>(null);
   const screenPoints = useRef<THREE.Points>(null);
@@ -81,7 +83,7 @@ function Terminal({ animate, started }: { animate: boolean; started: boolean }) 
 
   const TYPE_DURATION = 1.6;
 
-  useFrame(({ clock, pointer }) => {
+  useFrame(({ clock, pointer }, delta) => {
     const t = clock.elapsedTime;
 
     // Reduced motion: render one static, fully-typed frame - no sway/blink
@@ -97,8 +99,10 @@ function Terminal({ animate, started }: { animate: boolean; started: boolean }) 
     if (group.current) {
       const targetY = Math.sin(t * 0.4) * 0.1 + pointer.x * 0.1;
       const targetX = -0.05 + pointer.y * 0.07;
-      group.current.rotation.y += (targetY - group.current.rotation.y) * 0.05;
-      group.current.rotation.x += (targetX - group.current.rotation.x) * 0.05;
+      // Time-based easing: same feel as 0.05/frame at 60fps, at any frame rate.
+      const ease = 1 - Math.pow(0.95, Math.min(delta, 0.1) * 60);
+      group.current.rotation.y += (targetY - group.current.rotation.y) * ease;
+      group.current.rotation.x += (targetX - group.current.rotation.x) * ease;
       group.current.position.y = Math.sin(t * 0.8) * 0.03;
     }
 
@@ -181,8 +185,8 @@ export default function TerminalObject({ active, onFailure }: { active: boolean;
     <div className="absolute inset-0">
       <Canvas
         camera={{ position: [0, 0.2, 6.4], fov: 45 }}
-        dpr={[1, 2]}
-        frameloop={animate ? 'always' : 'demand'}
+        dpr={[1, 1.5]}
+        frameloop="demand"
         gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener('webglcontextlost', onFailure, { once: true });
