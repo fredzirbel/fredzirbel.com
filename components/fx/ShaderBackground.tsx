@@ -188,19 +188,30 @@ export default function ShaderBackground({ dim = 1 }: { dim?: number }) {
         }
       };
 
-      const loop = () => {
+      // Cap the ambient background at ~30fps. rAF otherwise runs at the
+      // display refresh rate (144/240Hz), which burns GPU for no visible gain
+      // on a slow-moving shader and can cause audible coil whine.
+      const FRAME_INTERVAL = 1000 / 30;
+      let lastFrame = 0;
+
+      const loop = (now: number) => {
         if (disposed || document.hidden || !enabledRef.current || gl.isContextLost()) {
           running = false;
           return;
         }
-        draw();
         raf = requestAnimationFrame(loop);
+        const elapsed = now - lastFrame;
+        if (elapsed < FRAME_INTERVAL) return;
+        // Keep the remainder so pacing stays even on non-multiple refresh rates.
+        lastFrame = now - (elapsed % FRAME_INTERVAL);
+        draw();
       };
 
       const start = () => {
         if (running || disposed || document.hidden || !enabledRef.current) return;
         running = true;
-        loop();
+        lastFrame = 0;
+        loop(performance.now());
       };
 
       const stop = (drawStaticFrame: boolean) => {

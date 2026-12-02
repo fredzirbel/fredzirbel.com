@@ -62,7 +62,7 @@ export const roles = [
 ] as const;
 
 export const earnedCertifications = [
-  { name: 'CompTIA SecurityX (CASP+)', org: 'comptia', href: null },
+  { name: 'CompTIA SecurityX (CASP+)', org: 'comptia', href: 'https://www.credly.com/badges/c4409a6b-cbc3-440c-ba25-13d478bd55e5' },
   { name: 'CompTIA CySA+', org: 'comptia', href: 'https://www.credly.com/badges/169e383d-80ba-4a0a-b12b-b1cf447bac8e' },
   { name: 'CompTIA PenTest+', org: 'comptia', href: 'https://www.credly.com/badges/8ed7f32d-6a82-4aab-9079-8fec5bcef846/public_url' },
   { name: 'CompTIA Security+', org: 'comptia', href: 'https://www.credly.com/badges/9283e8db-5d15-40a4-af14-5b44b5fcc42c' },
