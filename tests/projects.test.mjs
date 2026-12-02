@@ -18,5 +18,5 @@ test('HomeSOC content reflects the current ELK architecture', () => {
 
   const engineering = capabilityGroups.find((group) => group.heading === 'Engineering');
   assert.ok(engineering);
-  assert.ok(engineering.items.includes('ELK Stack'));
+  assert.ok(engineering.items.includes('Elastic Stack (ELK)'));
 });

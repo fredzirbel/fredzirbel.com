@@ -97,7 +97,7 @@ export const earnedCertifications = [
 ] as const;
 
 export const capabilityGroups = [
-  { heading: 'Investigation', items: ['Defender XDR', 'CrowdStrike Falcon', 'Cortex XDR', 'SentinelOne', 'Sumo Logic'] },
-  { heading: 'Detection', items: ['KQL', 'Sigma', 'Microsoft Sentinel', 'Splunk ES', 'MITRE ATT&CK'] },
-  { heading: 'Engineering', items: ['Python', 'FastAPI', 'Docker', 'GitHub Actions', 'ELK Stack'] },
+  { heading: 'Investigation', items: ['Microsoft Defender XDR', 'CrowdStrike Falcon', 'Palo Alto Networks Cortex XDR', 'SentinelOne Singularity', 'Sumo Logic'] },
+  { heading: 'Detection', items: ['Kusto Query Language (KQL)', 'Sigma', 'Microsoft Sentinel', 'Splunk Enterprise Security', 'MITRE ATT&CK'] },
+  { heading: 'Engineering', items: ['Python', 'FastAPI', 'Docker', 'GitHub Actions', 'Elastic Stack (ELK)'] },
 ] as const;

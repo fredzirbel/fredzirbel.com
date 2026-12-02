@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Archivo, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
-import Cursor from '@/components/fx/Cursor';
 import ProgressBar from '@/components/fx/ProgressBar';
 import ShaderBackground from '@/components/fx/ShaderBackground';
 import SmoothScroll from '@/components/fx/SmoothScroll';
@@ -60,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           <div aria-hidden="true" className="css-background fixed inset-0 z-0" />
           <ShaderBackground />
-          <Cursor />
           <ProgressBar />
           <EnableMotionPill />
           <SmoothScroll>

@@ -12,6 +12,10 @@
   --color-signal: #415a77;
   --color-trace: #778da9;
 
+  /* Small text, one notch above Tailwind defaults (12px / 14px) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+
   /* Motion tokens - snappy rhythm */
   --duration-fast: 150ms;
   --duration-base: 250ms;
@@ -152,10 +156,10 @@ body {
   -webkit-text-stroke: 1.5px var(--color-signal);
 }
 
-/* Custom cursor active: suppress the native cursor everywhere */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
+/* Tailwind 4 preflight gives buttons the default arrow; use the hand like links */
+button:not(:disabled),
+[role='button'] {
+  cursor: pointer;
 }
 
 /* SplitText lines mask for clean rise reveals */

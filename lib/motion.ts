@@ -86,7 +86,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     root.dataset.motionMode = mode;
     root.classList.toggle('force-motion', mode === 'on');
     if (!enabled) {
-      root.classList.remove('has-cursor');
       root.style.scrollBehavior = 'auto';
     }
   }, [enabled, mode, ready]);
