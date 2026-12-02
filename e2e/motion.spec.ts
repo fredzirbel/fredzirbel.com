@@ -15,7 +15,7 @@ test('recruiter essentials are discoverable from the first viewport', async ({ p
   await expect(page.getByText(/Security Operations · Incident Response · Detection Engineering/).first()).toBeVisible();
   await expect(page.getByText(/Dallas, TX/).first()).toBeInViewport();
   await expect(page.getByText(/No sponsorship required/).first()).toBeInViewport();
-  await expect(page.getByText(/Available to interview/).first()).toBeInViewport();
+  await expect(page.getByText(/Eligible and willing/).first()).toBeInViewport();
   await expect(page.getByRole('link', { name: 'View projects' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'View resume' })).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('link', { name: 'Contact me' })).toBeVisible();
