@@ -137,6 +137,6 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('heading', { name: /Fred Zirbel/ })).toBeVisible();
     await expect(page.getByTestId('experience-static')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Critical Start' })).toBeVisible();
-    await expect(page.getByText(/200\+ customer environments/)).toBeVisible();
+    await expect(page.getByText(/200\+ environments/)).toBeVisible();
   });
 });
