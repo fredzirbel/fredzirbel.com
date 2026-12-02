@@ -3,8 +3,16 @@ import { trackClick } from '@/lib/analytics';
 import { capabilityGroups, earnedCertifications } from '@/lib/portfolio';
 
 const education = [
-  { degree: 'M.S. Cybersecurity & Information Assurance', school: 'Western Governors University' },
-  { degree: 'B.S. Information Systems', school: 'The University of Texas at Arlington' },
+  {
+    degree: 'M.S. Cybersecurity & Information Assurance',
+    school: 'Western Governors University',
+    href: 'https://www.wgu.edu/online-it-degrees/cybersecurity-information-assurance-masters-program.html#courses',
+  },
+  {
+    degree: 'B.S. Information Systems',
+    school: 'The University of Texas at Arlington',
+    href: 'https://www.uta.edu/academics/programs/information-systems-bba-bs',
+  },
 ] as const;
 
 export default function Bento({ sectionNumber }: { sectionNumber: '03' | '04' }) {
@@ -30,9 +38,17 @@ export default function Bento({ sectionNumber }: { sectionNumber: '03' | '04' })
           <h2 className="font-display text-2xl font-bold uppercase tracking-[0.08em] text-ink">Education</h2>
           <ul className="mt-6 grid flex-1 gap-3">
             {education.map((degree) => (
-              <li key={degree.degree} className="flex flex-col justify-center rounded-lg border border-line px-5 py-4 text-sm">
-                <span className="text-ink">{degree.degree}</span>
-                <span className="mt-1 text-muted">{degree.school}</span>
+              <li key={degree.degree} className="flex">
+                <a
+                  href={degree.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  {...trackClick(`edu-${degree.degree.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, `Program: ${degree.school}`)}
+                  className="group flex flex-1 flex-col justify-center rounded-lg border border-line px-5 py-4 text-sm hover:border-trace/50"
+                >
+                  <span className="text-ink group-hover:text-trace">{degree.degree}</span>
+                  <span className="mt-1 text-muted">{degree.school}</span>
+                </a>
               </li>
             ))}
           </ul>
