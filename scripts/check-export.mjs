@@ -13,7 +13,7 @@ const sitemap = read('sitemap.xml');
 const headers = read('_headers');
 
 assert.ok(home.includes('<title>Fred Zirbel | Security Operations &amp; Incident Response</title>'), 'homepage title should identify Fred Zirbel and his security focus');
-for (const text of ['16 min', '300+', '500+', 'Security Operations', 'Detection Engineering', 'Available to interview', 'No sponsorship required', 'View projects', 'View resume', 'Contact me']) assert.ok(home.includes(text), `homepage is missing ${text}`);
+for (const text of ['16-min', '300+', '500+', 'Security Operations', 'Detection Engineering', 'Eligible and willing', 'No sponsorship required', 'View projects', 'View resume', 'Contact me']) assert.ok(home.includes(text), `homepage is missing ${text}`);
 assert.ok(home.indexOf('View resume') < home.indexOf('View projects'), 'resume call to action should precede projects');
 assert.ok(home.indexOf('id="experience"') < home.indexOf('id="work"'), 'experience should precede projects');
 assert.ok(home.includes('href="https://www.criticalstart.com/"') && home.includes('Promoted from Security Analyst to Principal Security Analyst'), 'experience employer and promotion context are missing');

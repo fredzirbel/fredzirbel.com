@@ -24,8 +24,13 @@ export default function ExperiencePin() {
                 <h3 className="font-display text-2xl font-bold">{role.title}</h3>
                 <p className="mt-1 font-mono text-xs text-trace">{role.period}</p>
               </div>
-              <ul className="space-y-3 text-sm text-muted">
-                {role.bullets.map((bullet) => <li key={bullet} className="flex gap-3"><span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-signal" /><span>{bullet}</span></li>)}
+              <ul className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted">
+                {role.bullets.map((bullet) => (
+                  <li key={bullet.lead} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-signal" />
+                    <span><strong className="font-semibold text-ink">{bullet.lead}</strong> {bullet.text}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </article>
