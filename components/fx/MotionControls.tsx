@@ -27,7 +27,7 @@ export function MotionSelector() {
   return (
     <fieldset className="flex items-center gap-2" data-testid="motion-selector">
       <legend className="sr-only">Motion preference</legend>
-      <span aria-hidden="true" className="mr-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+      <span aria-hidden="true" className="mr-1 font-mono text-[11px] uppercase tracking-wider text-muted">
         Motion
       </span>
       {options.map((option) => (
@@ -36,7 +36,7 @@ export function MotionSelector() {
           type="button"
           aria-pressed={mode === option.value}
           onClick={() => setMode(option.value)}
-          className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+          className={`rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors ${
             mode === option.value
               ? 'border-trace text-ink'
               : 'border-line text-muted hover:border-trace/50 hover:text-ink'

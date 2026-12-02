@@ -35,14 +35,9 @@ test('motion preference remains user-controlled and graphics degrade safely', as
   await page.getByRole('button', { name: 'On', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'on');
   await expect(page.getByTestId('shader-background')).toBeAttached();
-  const cursor = page.getByTestId('cursor-glow');
-  await expect(cursor).toBeAttached();
-  await page.mouse.move(120, 140);
-  await page.mouse.move(280, 220, { steps: 4 });
-  await expect.poll(async () => cursor.evaluate((element) => element.getAttribute('style'))).toContain('280px, 220px');
-  // Hovering a clickable adds the glow indicator (data-hovering).
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Experience' }).hover();
-  await expect(cursor).toHaveAttribute('data-hovering', 'true');
+  // Native cursor: links and buttons show the pointer hand, no custom glow.
+  await expect(page.getByTestId('cursor-glow')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'On', exact: true })).toHaveCSS('cursor', 'pointer');
 });
 
 test('mobile uses accessible fallbacks without horizontal overflow', async ({ page }) => {

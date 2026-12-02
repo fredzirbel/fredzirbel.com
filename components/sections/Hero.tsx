@@ -85,7 +85,7 @@ export default function Hero() {
         aria-label="Scroll to experience"
         className="group absolute inset-x-0 bottom-6 z-[2] mx-auto hidden w-fit flex-col items-center gap-2 text-muted transition-colors duration-(--duration-fast) hover:text-trace [@media(min-width:768px)_and_(min-height:780px)]:flex"
       >
-        <span className="text-sm font-medium tracking-wide">Scroll</span>
+        <span className="text-base font-medium tracking-wide">Scroll</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -95,7 +95,7 @@ export default function Hero() {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="scroll-hint-arrow size-5"
+          className="scroll-hint-arrow size-6"
         >
           <path d="m6 9 6 6 6-6" />
         </svg>

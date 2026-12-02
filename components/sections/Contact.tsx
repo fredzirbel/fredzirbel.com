@@ -52,7 +52,7 @@ export default function Contact({ hasPosts }: { hasPosts: boolean }) {
           })}
         </ul>
 
-        <div className="mt-16 flex flex-col justify-between gap-8 border-t border-line pt-8 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-8 md:flex-row md:items-center">
           {hasPosts ? (
             <a href="/rss.xml" className="inline-flex items-center gap-2.5 text-sm text-muted transition-colors duration-(--duration-fast) hover:text-ink">
               <BrandIcon name="rss" className="size-4 opacity-60" />
