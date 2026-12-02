@@ -1,32 +1,10 @@
-'use client';
-
-import { useGSAP } from '@gsap/react';
-import { useRef } from 'react';
-import { gsap, registerGsap, useMotion } from '@/lib/motion';
 import { trackClick } from '@/lib/analytics';
 import { projects } from '@/lib/portfolio';
 
 export default function Work() {
-  const scope = useRef<HTMLElement>(null);
-  const { enabled } = useMotion();
-  useGSAP(() => {
-    if (!enabled) return;
-    registerGsap();
-    gsap.utils.toArray<HTMLElement>('[data-project]').forEach((card, index) =>
-      gsap.from(card, {
-        opacity: 0,
-        y: 28,
-        duration: 0.5,
-        ease: 'power3.out',
-        delay: (index % 2) * 0.06,
-        scrollTrigger: { trigger: card, start: 'top 90%', once: true },
-      }),
-    );
-  }, { scope, dependencies: [enabled], revertOnUpdate: true });
-
   return (
-    <section ref={scope} id="work" className="mx-auto max-w-[1440px] scroll-mt-10 px-6 py-16 md:px-12">
-      <p className="mb-12 font-mono text-xl uppercase tracking-[0.2em] text-muted"><span className="mr-4 text-ink">02</span>Projects</p>
+    <section id="work" className="mx-auto max-w-[1440px] scroll-mt-10 px-6 py-16 md:px-12">
+      <p className="mb-8 font-mono text-xl uppercase tracking-[0.2em] text-muted"><span className="mr-4 text-ink">02</span>Projects</p>
       <div className="grid gap-4 md:grid-cols-2">
         {projects.map((project, index) => (
           <a
@@ -36,6 +14,8 @@ export default function Work() {
             rel="noopener noreferrer"
             aria-label={`Open ${project.name} on GitHub in a new tab`}
             data-project
+            data-reveal
+            data-reveal-delay={(index % 2) * 0.06}
             {...trackClick(`project-${project.slug}`, `GitHub: ${project.name}`)}
             className="group flex flex-col rounded-xl border border-line bg-panel/70 p-7 transition-colors hover:border-trace/50"
           >
