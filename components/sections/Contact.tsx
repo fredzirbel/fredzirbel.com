@@ -24,22 +24,10 @@ export default function Contact({ hasPosts }: { hasPosts: boolean }) {
         }}
       />
       <div className="relative mx-auto max-w-[1440px] px-6 py-16 md:px-12">
-        <p className="mb-10 font-mono text-xl uppercase tracking-[0.2em] text-muted">
+        <p className="mb-8 font-mono text-xl uppercase tracking-[0.2em] text-muted">
           <span className="mr-4 text-ink">{hasPosts ? '05' : '04'}</span>Contact
         </p>
-
-        <div className="inline-block">
-          <a
-            href="mailto:me@fredzirbel.com"
-            {...trackClick('contact-email-headline', 'Email (Let\'s talk)')}
-            className="text-outline group block font-display text-[clamp(3rem,12vw,11rem)] font-black uppercase leading-[0.9] tracking-tight transition-colors duration-(--duration-base) hover:text-ink hover:[-webkit-text-stroke-width:0px]"
-            style={{ fontStretch: '120%' }}
-          >
-            Let&apos;s talk
-          </a>
-        </div>
-
-        <ul data-testid="contact-links" className="mt-10 grid border-y border-line sm:grid-cols-3">
+        <ul data-testid="contact-links" data-reveal className="grid border-y border-line sm:grid-cols-3">
           {contactLinks.map((link, index) => {
             const isEmail = link.href.startsWith('mailto:');
             const border = index < contactLinks.length - 1 ? 'border-b border-line sm:border-b-0 sm:border-r sm:border-line' : '';

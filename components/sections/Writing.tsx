@@ -11,7 +11,7 @@ export default function Writing({ posts }: { posts: Post[] }) {
       id="writing"
       className="mx-auto max-w-[1440px] scroll-mt-10 px-6 py-16 md:px-12"
     >
-      <p className="mb-12 font-mono text-xl uppercase tracking-[0.2em] text-muted">
+      <p className="mb-8 font-mono text-xl uppercase tracking-[0.2em] text-muted">
         <span className="mr-4 text-ink">03</span>Writing
       </p>
 

@@ -18,9 +18,9 @@ const education = [
 export default function Bento({ sectionNumber }: { sectionNumber: '03' | '04' }) {
   return (
     <section id="credentials" className="mx-auto max-w-[1440px] scroll-mt-10 px-6 py-16 md:px-12">
-      <p className="mb-12 font-mono text-xl uppercase tracking-[0.2em] text-muted"><span className="mr-4 text-ink">{sectionNumber}</span>Credentials</p>
+      <p className="mb-8 font-mono text-xl uppercase tracking-[0.2em] text-muted"><span className="mr-4 text-ink">{sectionNumber}</span>Credentials</p>
       <div className="grid gap-4 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="rounded-xl border border-line bg-panel/70 p-7">
+        <div data-reveal className="rounded-xl border border-line bg-panel/70 p-7">
           <h2 className="font-display text-2xl font-bold uppercase tracking-[0.08em] text-ink">Certifications</h2>
           <div className="mt-6 rounded-lg border border-signal/30 bg-signal/5 px-4 py-3">
             <p className="font-mono text-xs uppercase tracking-wider text-trace">In progress</p>
@@ -34,7 +34,7 @@ export default function Bento({ sectionNumber }: { sectionNumber: '03' | '04' })
             })}
           </ul>
         </div>
-        <div className="flex flex-col rounded-xl border border-line bg-panel/70 p-7">
+        <div data-reveal data-reveal-delay={0.06} className="flex flex-col rounded-xl border border-line bg-panel/70 p-7">
           <h2 className="font-display text-2xl font-bold uppercase tracking-[0.08em] text-ink">Education</h2>
           <ul className="mt-6 grid flex-1 gap-3">
             {education.map((degree) => (
@@ -54,7 +54,7 @@ export default function Bento({ sectionNumber }: { sectionNumber: '03' | '04' })
           </ul>
         </div>
       </div>
-      <div className="mt-4 overflow-hidden rounded-xl border border-line bg-panel/70">
+      <div data-reveal className="mt-4 overflow-hidden rounded-xl border border-line bg-panel/70">
         <div className="border-b border-line px-7 py-5">
           <h2 className="font-display text-2xl font-bold uppercase tracking-[0.08em] text-ink">Toolkit</h2>
           <p className="mt-2 text-sm text-muted lg:whitespace-nowrap">Engineering capabilities developed through active hands-on projects and continued technical development.</p>

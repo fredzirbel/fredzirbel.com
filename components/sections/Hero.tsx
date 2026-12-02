@@ -83,19 +83,19 @@ export default function Hero() {
         href="/#experience"
         data-scroll-hint
         aria-label="Scroll to experience"
-        className="group absolute inset-x-0 bottom-6 z-[2] mx-auto hidden w-fit flex-col items-center gap-4 text-muted transition-colors duration-(--duration-fast) hover:text-trace [@media(min-width:768px)_and_(min-height:780px)]:flex"
+        className="group absolute inset-x-0 bottom-6 z-[2] mx-auto hidden w-fit flex-col items-center gap-2 text-muted transition-colors duration-(--duration-fast) hover:text-trace [@media(min-width:768px)_and_(min-height:780px)]:flex"
       >
-        <span className="font-mono text-[20px] uppercase tracking-[0.3em]">Scroll</span>
+        <span className="text-sm font-medium tracking-wide">Scroll</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={1.75}
+          strokeWidth={1.5}
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="scroll-hint-arrow size-8"
+          className="scroll-hint-arrow size-5"
         >
           <path d="m6 9 6 6 6-6" />
         </svg>

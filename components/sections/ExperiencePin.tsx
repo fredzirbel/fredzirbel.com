@@ -7,7 +7,7 @@ export default function ExperiencePin() {
       <div className="grid gap-8 border-b border-line pb-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
         <div>
           <p className="font-mono text-xl uppercase tracking-[0.2em] text-muted"><span className="mr-4 text-ink">01</span>Experience</p>
-          <h2 className="mt-5 font-display text-[clamp(2.4rem,6vw,5rem)] font-black uppercase leading-[0.9] tracking-tight">
+          <h2 className="mt-8 font-display text-[clamp(2.4rem,6vw,5rem)] font-black uppercase leading-[0.9] tracking-tight">
             <a href="https://www.criticalstart.com/" target="_blank" rel="noopener noreferrer" {...trackClick('employer-criticalstart', 'Critical Start')} className="transition-colors hover:text-trace">
               Critical Start
             </a>
@@ -15,13 +15,12 @@ export default function ExperiencePin() {
         </div>
         <p className="max-w-2xl text-muted">Promoted from Security Analyst to Principal Security Analyst through three roles of increasing scope in investigations, customer response, detection tuning, remediation, and analyst mentorship.</p>
       </div>
-      <div data-testid="experience-static" className="relative mt-8 border-l border-line pl-7 md:pl-10">
+      <div data-testid="experience-static" className="mt-8 lg:grid lg:grid-cols-[max-content_1fr] lg:gap-x-16">
         {roles.map((role) => (
-          <article key={role.title} data-experience-card className="border-b border-line py-8 first:pt-0">
-            <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
-              <div className="relative">
-                <span aria-hidden="true" className="absolute -left-[2.16rem] top-[0.625rem] size-3 rounded-full border-2 border-void bg-signal md:-left-[2.9rem]" />
-                <h3 className="font-display text-2xl font-bold">{role.title}</h3>
+          <article key={role.title} data-experience-card data-reveal className="border-b border-line py-8 first:pt-0 lg:col-span-2 lg:grid lg:grid-cols-subgrid">
+            <div className="grid gap-4 lg:col-span-2 lg:grid-cols-subgrid lg:gap-x-16">
+              <div>
+                <h3 className="font-display text-2xl font-bold lg:whitespace-nowrap">{role.title}</h3>
                 <p className="mt-1 font-mono text-xs text-trace">{role.period}</p>
               </div>
               <ul className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted">
