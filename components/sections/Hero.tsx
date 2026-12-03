@@ -75,7 +75,7 @@ export default function Hero() {
         >
           <li><span className="text-ink">Dallas, TX</span> · Remote, hybrid, or onsite</li>
           <li><span className="text-ink">Open to relocation</span> within the U.S.</li>
-          <li><span className="text-ink">U.S. work authorized</span> · No sponsorship required now or in the future</li>
+          <li><span className="text-ink">U.S. citizen</span> · No sponsorship required</li>
           <li><span className="text-ink">Eligible and willing</span> to obtain a U.S. security clearance</li>
         </ul>
       </div>
